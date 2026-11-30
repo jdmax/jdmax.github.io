@@ -95,6 +95,24 @@
 
     ul.repos li a:hover { text-decoration: underline; }
 
+    ul.repos li a.app {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 0.78rem;
+      font-weight: normal;
+      margin-left: 0.6rem;
+      padding: 0.05rem 0.55rem;
+      border: 1px solid #1a3a5c;
+      border-radius: 3px;
+      vertical-align: 0.1em;
+      white-space: nowrap;
+    }
+
+    ul.repos li a.app:hover {
+      background: #1a3a5c;
+      color: #fff;
+      text-decoration: none;
+    }
+
     ul.repos li .desc {
       font-size: 0.88rem;
       color: #555;
@@ -148,15 +166,28 @@
     <ul class="repos">
       <li>
         <a href="https://github.com/jdmax/QMeterSim" target="_blank" rel="noopener">QMeterSim</a>
+        <a class="app" href="https://jdmax.github.io/QMeterSim/" target="_blank" rel="noopener" title="Q-Meter Circuit Simulator">web app &#8599;</a>
         <div class="desc">Jupyter Notebook simulating the electronic behavior of a series tank Q-meter circuit, modeling RF components and transmission line effects used in continuous-wave NMR measurements.</div>
       </li>
       <li>
         <a href="https://github.com/jdmax/HeSpectra1083" target="_blank" rel="noopener">HeSpectra1083</a>
+        <a class="app" href="https://jdmax.github.io/HeSpectra1083/" target="_blank" rel="noopener" title="Helium 1083 nm Line Calculator">web app &#8599;</a>
         <div class="desc">Calculates the spectrum of ³He and ⁴He near 1083 nm, accounting for Zeeman splitting and Doppler broadening; modernizes existing Fortran code from the Laboratoire Kastler Brossel at ENS Paris.</div>
       </li>
       <li>
+        <a href="https://github.com/jdmax/meop_target_sim" target="_blank" rel="noopener">meop_target_sim</a>
+        <a class="app" href="https://jdmax.github.io/meop_target_sim/" target="_blank" rel="noopener" title="³He Two-Cell Exchange">web app &#8599;</a>
+        <div class="desc">Interactive in-browser model of a polarized ³He target with a warm MEOP pumping cell and a cold target cell, covering transfer-tube temperature profiles, diffusive and thermosiphon gas exchange, polarization dynamics, and cryocooler heat loads.</div>
+      </li>
+      <li>
         <a href="https://github.com/jdmax/DeuteronPeakFit" target="_blank" rel="noopener">DeuteronPeakFit</a>
+        <a class="app" href="https://jdmax.github.io/DeuteronPeakFit/" target="_blank" rel="noopener" title="Deuteron Peak Fit">web app &#8599;</a>
         <div class="desc">Python fitting routine for spin-1 NMR signals with quadrupolar splitting, extracting polarization measurements from continuous-wave NMR data via non-linear least-squares minimization.</div>
+      </li>
+      <li>
+        <a href="https://github.com/jdmax/nmr_coil_sim" target="_blank" rel="noopener">nmr_coil_sim</a>
+        <a class="app" href="https://jdmax.github.io/nmr_coil_sim/" target="_blank" rel="noopener" title="NMR Coil Raster Explorer">web app &#8599;</a>
+        <div class="desc">Field simulations of cw-NMR coils for dynamically polarized solid targets, estimating how much signal comes from material inside the beam raster and how non-uniform polarization affects deuteron measurements; includes a browser-based coil explorer and designer.</div>
       </li>
       <li>
         <a href="https://github.com/jdmax/rgc_offline" target="_blank" rel="noopener">rgc_offline</a>
