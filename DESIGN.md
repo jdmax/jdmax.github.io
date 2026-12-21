@@ -1,13 +1,15 @@
 # jdmax pages — design guideline
 
+Master copy: https://github.com/jdmax/jdmax.github.io/blob/main/DESIGN.md (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/DESIGN.md). Other repos refer to it rather than copying it.
+
 ## For an agent applying this to a site
 
-1. Find the site's group in the accent table under Color, and say which one you chose. A site not listed uses `graphite`.
-2. Load the three Source fonts with the link under Type, and remove any other web fonts.
-3. Add the Starter CSS variables, and point the five `--accent…` lines (`--accent`, `--accent-rule`, `--accent-soft`, `--header-bg`, `--header-muted`) at the site's group. Replace the site's own hard-coded colors with these variables rather than adding new ones.
-4. Restyle what the site already has to the matching cell: main sections become Cards, working areas Panels, headline numbers Readout tiles, and the top becomes the header band, with a "← jdmax.github.io" pill on sub-sites. Keep the site's layout, content, scripts and behavior; change how things look, not what they do.
-5. Restyle controls and plots per Controls and Color → Data. Use status colors only for status, always with a word.
-6. Keep dark mode working through `prefers-color-scheme`.
+1. Find the site's group in the accent table under Color, and say which one you chose. A site not listed uses house `graphite` (no class).
+2. Load the shared files exactly as in "Shared theme files": theme.css and theme.js from jdmax.github.io, in `<head>`, before the site's own styles. Remove the site's own web-font links.
+3. Put the group class on `<html>`. Delete the site's own color, font and header definitions, and point any remaining site CSS at the theme's variables instead of hard-coded values.
+4. Replace the site's title area with the `.site-header compact` markup, keeping its title, description and links, with "← jdmax.github.io" first. theme.js adds the light/dark button.
+5. Restyle what the site already has with the shared classes: main sections become `.card`, working areas `.panel`, headline numbers `.readout`, buttons `.btn`/`.btn.primary`, inputs `.field`, two-to-four-way choices `.seg`. Keep the site's layout, content, scripts and behavior; change how things look, not what they do.
+6. Any colors set in JavaScript (plots, canvases) must come from the CSS variables and redraw on `jdmax:themechange`. Check both themes.
 7. Finish with the Checklist at the end, and report anything that did not fit the guideline instead of inventing a new pattern.
 
 ## The guideline
@@ -22,8 +24,9 @@ A family look for every site under jdmax.github.io: the homepage, the tool pages
 2. **Ground and ink.** Neutral light grey `bg`, white `surface` cells, `ink` text, `muted` secondary text, `line` hairlines. The same values in light and dark.
 3. **One accent per site**, chosen from the seven-color family below and nothing else. The accent is the only saturated color on the page, apart from data and status colors. The homepage is the one exception: each topic card wears its own group's color.
 4. **The cell.** Content lives in white cards: `surface` fill, 1px `line` outline, `radius-card` corners, and, on the cards that carry a page's main sections, a 4px accent rule across the top (`rule-top`). Small uppercase `label` headings inside them.
-5. **The header band.** A dark band in the site's deep accent (`header-bg`) with the serif title, a muted description line, and pill links. Sub-sites carry a pill back home.
+5. **The header band.** A dark band in the site's deep accent (`header-bg`) with the serif title and a muted description line on the left, and small pill links plus the light/dark button tucked into the top right. Sub-sites carry a pill back home.
 6. **The footer line.** Centered, `meta` in `muted`: who made it, where the source is.
+7. **Light and dark.** Both themes, following the system setting until the visitor presses the theme button, which every site has in its header.
 
 **Free to vary**
 
@@ -31,7 +34,6 @@ A family look for every site under jdmax.github.io: the homepage, the tool pages
 - Width: content pages use `page-width` (960px); tools may widen to 1200px; long reading stays near 720px.
 - Plots, schematics and diagrams: draw what the physics needs, in the data colors below.
 - Whether a tool uses the full header band or the compact one.
-- Dark mode: follow `prefers-color-scheme` everywhere if you can; a site that skips it still uses the light values exactly.
 
 ## Color
 
@@ -96,9 +98,9 @@ Corners: `radius-card` for cells, `radius-control` for inputs, buttons and photo
 
 ## Page types
 
-**Home / profile** (jdmax.github.io). Full header band (`title`, `lead` role line, pill links). An about row of text and photo, then topic chips, each in its group's tint, then one card per topic, each in its group's accent.
+**Home / profile** (jdmax.github.io). Full header band (`title`, `lead` role line; link pills and theme button top right). An about row of text and photo, then topic chips, each in its group's tint, then one card per topic, each in its group's accent.
 
-**Tool** (QMeterSim, meop_target_sim). A compact header band: `tool-title`, one or two sentences in `header-muted`, pills for "← jdmax.github.io", Source, and the paper. Then panels: controls first (in a top panel, or a left sidebar of panels at ≥ 960px), plots in panels, readout tiles above or beside the main plot. Explanations and the model's equations go in collapsible panels below ("▸ How it works", "▸ The circuit"). End with a References panel (citations in `meta`, DOI links) and the footer.
+**Tool** (QMeterSim, meop_target_sim). A compact header band: `tool-title` and one or two sentences in `header-muted` on the left; pills for "← jdmax.github.io", Source and the paper, plus the theme button, top right. Then panels: controls first (in a top panel, or a left sidebar of panels at ≥ 960px), plots in panels, readout tiles above or beside the main plot. Explanations and the model's equations go in collapsible panels below ("▸ How it works", "▸ The circuit"). End with a References panel (citations in `meta`, DOI links) and the footer.
 
 **Project explainer** (softioc_toolkit). Compact header band; then a sequence of cards, each one idea, each with a `card-title` that states the idea as a sentence ("A telnet driver is two methods and a read"). Code in `field` blocks; interactive demos in panels inside the cards.
 
@@ -126,51 +128,65 @@ Corners: `radius-card` for cells, `radius-control` for inputs, buttons and photo
 
 There is no logo or icon set: the name in serif type is the identity. Use text glyphs only — ↗ for external links, → and ← for navigation, ▸/▾ for collapsible panels. Photos are real lab photos, unfiltered, at `radius-control`. Schematics and diagrams are drawn in SVG with the tokens: `ink` strokes, `line` fills, `accent` for the thing being explained.
 
-## Starter CSS
+## Shared theme files
 
-Paste into a new site, then point the accent lines at its group (for example `--accent: var(--green)`, `--accent-rule: var(--green-rule)` and so on). On the homepage, add a group class to each card instead (`<article class="card g-nmr">`, and `g-house` on cards in the house color):
+The shared parts of the look live in two files in the jdmax.github.io repo, served to every site:
 
-```css
-:root{--bg:#f3f4f5;--surface:#fff;--field:#f9fafb;--ink:#1d2327;--muted:#5c6670;--line:#dfe1e4;--line-strong:#878d93;--header-ink:#f2f5f4;--on-accent:#fff;
---graphite:#3d474f;--graphite-rule:#6b757d;--graphite-soft:#e8eaec;--graphite-deep:#22292e;--graphite-deep-muted:#aab3ba;
---green:#2a6b3f;--green-rule:#2a6b3f;--green-soft:#e8efea;--green-deep:#173426;--green-deep-muted:#c4e8cf;
---violet:#5a3f9e;--violet-rule:#5a3f9e;--violet-soft:#edeaf4;--violet-deep:#29244a;--violet-deep-muted:#dfd6f6;
---orange:#a8500e;--orange-rule:#dd7222;--orange-soft:#faebe0;--orange-deep:#472a14;--orange-deep-muted:#f9d5b6;
---blue:#22579c;--blue-rule:#22579c;--blue-soft:#e7edf4;--blue-deep:#142d4a;--blue-deep-muted:#cddef7;
---yellow:#7d6000;--yellow-rule:#e2b311;--yellow-soft:#fbf4de;--yellow-deep:#36300e;--yellow-deep-muted:#f6e7ae;
---red:#a3253f;--red-rule:#a3253f;--red-soft:#f5e7ea;--red-deep:#451a26;--red-deep-muted:#f9cad3;
---accent:var(--graphite);--accent-rule:var(--graphite-rule);--accent-soft:var(--graphite-soft);--header-bg:var(--graphite-deep);--header-muted:var(--graphite-deep-muted);
---serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif;--mono:"Source Code Pro",Consolas,monospace}
-@media (prefers-color-scheme:dark){:root{--bg:#14191c;--surface:#1c2327;--field:#161c1f;--ink:#e4e8ea;--muted:#9aa6ad;--line:#2c363b;--line-strong:#6a777e;--on-accent:#10181b;
---graphite:#c3cbd1;--graphite-rule:#8d979f;--graphite-soft:#2a3237;--graphite-deep:#2a3339;--graphite-deep-muted:#aeb8bf;
---green:#7ccc95;--green-rule:#7ccc95;--green-soft:#2b3e39;--green-deep:#11271d;--green-deep-muted:#b0e0bf;
---violet:#b7a4ec;--violet-rule:#b7a4ec;--violet-soft:#353847;--violet-deep:#1e1b38;--violet-deep-muted:#d4c8f4;
---orange:#f2a25c;--orange-rule:#f2a25c;--orange-soft:#3e372f;--orange-deep:#34200f;--orange-deep-muted:#f7c79d;
---blue:#8fb6ee;--blue-rule:#8fb6ee;--blue-soft:#2e3b47;--blue-deep:#0f2237;--blue-deep-muted:#bcd3f5;
---yellow:#ecc94b;--yellow-rule:#ecc94b;--yellow-soft:#3d3e2d;--yellow-deep:#28240c;--yellow-deep-muted:#f4df93;
---red:#f28a9e;--red-rule:#f28a9e;--red-soft:#3e333a;--red-deep:#33141d;--red-deep-muted:#f7b9c5;
-.g-nmr{--accent:var(--green);--accent-rule:var(--green-rule);--accent-soft:var(--green-soft)}
-.g-he3{--accent:var(--violet);--accent-rule:var(--violet-rule);--accent-soft:var(--violet-soft)}
-.g-cryo{--accent:var(--orange);--accent-rule:var(--orange-rule);--accent-soft:var(--orange-soft)}
-.g-epics{--accent:var(--blue);--accent-rule:var(--blue-rule);--accent-soft:var(--blue-soft)}
-.g-phys{--accent:var(--yellow);--accent-rule:var(--yellow-rule);--accent-soft:var(--yellow-soft)}
-.g-other{--accent:var(--red);--accent-rule:var(--red-rule);--accent-soft:var(--red-soft)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans)}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.card.g-house a{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
-.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent-rule);border-radius:8px;padding:1.6rem 1.75rem}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.25rem}
-.label{font:600 .78rem var(--sans);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+- **theme.css**: fonts, every color in both themes, the group classes, base text styles, the header band, cells (`.card`, `.panel`, `.label`, `.meta`, `.readout`, `.tag`), controls (`.btn`, `.btn.primary`, `.field`, `.seg`), and the footer.
+- **theme.js**: the light/dark button. It applies a saved choice before the page paints, adds the button to the header, and announces changes.
+
+Load both in `<head>`, before the site's own styles, and never copy their values into a site: a change to the master files then reaches every site on its next load.
+
+```html
+<link rel="stylesheet" href="https://jdmax.github.io/theme.css">
+<script src="https://jdmax.github.io/theme.js"></script>
 ```
+
+**Pick the group** with a class on `<html>`: `g-nmr` (green), `g-he3` (violet), `g-cryo` (orange), `g-epics` (blue), `g-phys` (yellow), `g-other` (red); no class means house `graphite`. The class sets `accent`, `accent-rule`, `accent-soft`, `header-bg` and `header-muted`. On the homepage, put the class on each card and chip instead.
+
+```html
+<html lang="en" class="g-nmr">
+```
+
+**The header** is this markup; theme.js adds the light/dark button at the end of `.links`. Use `class="site-header compact"` on every site but the homepage.
+
+```html
+<header class="site-header compact">
+  <div class="wrap">
+    <div>
+      <h1>Q-Meter Circuit Simulator</h1>
+      <p class="role">One or two sentences on what this site is.</p>
+    </div>
+    <ul class="links">
+      <li><a href="https://jdmax.github.io/">← jdmax.github.io</a></li>
+      <li><a href="https://github.com/jdmax/QMeterSim">Source</a></li>
+    </ul>
+  </div>
+</header>
+```
+
+**The footer** is `<footer class="site-footer">…</footer>`.
+
+**Colors drawn in script** (canvas, Plotly, SVG built by code) read the variables and redraw when the theme changes:
+
+```js
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw() { /* use css('--accent'), css('--ink'), css('--muted'), css('--line') ... */ }
+document.addEventListener('jdmax:themechange', draw);
+```
+
+The button saves the choice as `jdmax-theme` in localStorage; every site shares the jdmax.github.io origin, so the choice follows the visitor between sites. Without a saved choice, pages follow the system setting. `window.jdmaxTheme.current()` returns `"light"` or `"dark"`.
+
+**Site CSS** keeps only what is particular to the site: its layout, grids and widgets. It may use every variable from theme.css (`var(--accent)`, `var(--surface)`, `var(--radius-card)` …) but defines no colors or fonts of its own, apart from data colormaps.
 
 ## Checklist for a new or updated site
 
-- The three Source faces load, and nothing else does.
+- No other web fonts load beside the three Source faces theme.css brings.
 - The page ground is `bg`, every block of content sits in a cell on `surface`.
 - One group accent, set once in the five `accent` lines (per card on the homepage); no other saturated colors except data and status.
-- Header band in `header-bg` with the serif title; a pill back to jdmax.github.io on sub-sites.
+- theme.css and theme.js load from jdmax.github.io; the site defines no colors or fonts of its own.
+- `<html>` carries the site's group class; the header is `.site-header` (`compact` on sub-sites) with a pill back to jdmax.github.io.
+- The theme button works, the choice survives a reload, and both themes read well.
 - Labels uppercase sans in `muted`; numbers in mono.
 - Buttons at least 44px tall, focus ring visible, status always has a word.
 - Footer: who, where the source is, license.
