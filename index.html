@@ -7,128 +7,14 @@
   <meta name="description" content="James Davis Maxwell, Staff Scientist in the Jefferson Lab Target Group: polarized targets, NMR, polarized helium-3, cryogenics and EPICS controls.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <!-- Shared look for every jdmax.github.io site: colors, fonts, header, cells (see DESIGN.md) -->
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
   <style>
-    /* jdmax pages design tokens (see DESIGN.md). Homepage: house frame in graphite, each topic card in its own group. */
-    :root {
-      --bg: #f3f4f5; --surface: #fff; --field: #f9fafb; --ink: #1d2327; --muted: #5c6670;
-      --line: #dfe1e4; --line-strong: #878d93; --header-ink: #f2f5f4; --on-accent: #fff;
-      --graphite: #3d474f; --graphite-rule: #6b757d; --graphite-soft: #e8eaec; --graphite-deep: #22292e; --graphite-deep-muted: #aab3ba;
-      --green: #2a6b3f; --green-rule: #2a6b3f; --green-soft: #e8efea; --green-deep: #173426; --green-deep-muted: #c4e8cf;
-      --violet: #5a3f9e; --violet-rule: #5a3f9e; --violet-soft: #edeaf4; --violet-deep: #29244a; --violet-deep-muted: #dfd6f6;
-      --orange: #a8500e; --orange-rule: #dd7222; --orange-soft: #faebe0; --orange-deep: #472a14; --orange-deep-muted: #f9d5b6;
-      --blue: #22579c; --blue-rule: #22579c; --blue-soft: #e7edf4; --blue-deep: #142d4a; --blue-deep-muted: #cddef7;
-      --yellow: #7d6000; --yellow-rule: #e2b311; --yellow-soft: #fbf4de; --yellow-deep: #36300e; --yellow-deep-muted: #f6e7ae;
-      --red: #a3253f; --red-rule: #a3253f; --red-soft: #f5e7ea; --red-deep: #451a26; --red-deep-muted: #f9cad3;
-      --accent: var(--graphite); --accent-rule: var(--graphite-rule); --accent-soft: var(--graphite-soft);
-      --header-bg: var(--graphite-deep); --header-muted: var(--graphite-deep-muted);
-      --serif: "Source Serif 4", Georgia, serif;
-      --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
-      --mono: "Source Code Pro", Consolas, monospace;
-      --radius-card: 8px; --radius-control: 6px; --radius-pill: 999px;
-      --page-width: 960px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14191c; --surface: #1c2327; --field: #161c1f; --ink: #e4e8ea; --muted: #9aa6ad;
-        --line: #2c363b; --line-strong: #6a777e; --on-accent: #10181b;
-        --graphite: #c3cbd1; --graphite-rule: #8d979f; --graphite-soft: #2a3237; --graphite-deep: #2a3339; --graphite-deep-muted: #aeb8bf;
-        --green: #7ccc95; --green-rule: #7ccc95; --green-soft: #2b3e39; --green-deep: #11271d; --green-deep-muted: #b0e0bf;
-        --violet: #b7a4ec; --violet-rule: #b7a4ec; --violet-soft: #353847; --violet-deep: #1e1b38; --violet-deep-muted: #d4c8f4;
-        --orange: #f2a25c; --orange-rule: #f2a25c; --orange-soft: #3e372f; --orange-deep: #34200f; --orange-deep-muted: #f7c79d;
-        --blue: #8fb6ee; --blue-rule: #8fb6ee; --blue-soft: #2e3b47; --blue-deep: #0f2237; --blue-deep-muted: #bcd3f5;
-        --yellow: #ecc94b; --yellow-rule: #ecc94b; --yellow-soft: #3d3e2d; --yellow-deep: #28240c; --yellow-deep-muted: #f4df93;
-        --red: #f28a9e; --red-rule: #f28a9e; --red-soft: #3e333a; --red-deep: #33141d; --red-deep-muted: #f7b9c5;
-      }
-    }
-
-    /* Topic groups: each card and chip wears its own group's accent */
-    .g-house { --accent: var(--graphite); --accent-rule: var(--graphite-rule); --accent-soft: var(--graphite-soft); }
-    .g-nmr   { --accent: var(--green);    --accent-rule: var(--green-rule);    --accent-soft: var(--green-soft); }
-    .g-he3   { --accent: var(--violet);   --accent-rule: var(--violet-rule);   --accent-soft: var(--violet-soft); }
-    .g-cryo  { --accent: var(--orange);   --accent-rule: var(--orange-rule);   --accent-soft: var(--orange-soft); }
-    .g-epics { --accent: var(--blue);     --accent-rule: var(--blue-rule);     --accent-soft: var(--blue-soft); }
-    .g-phys  { --accent: var(--yellow);   --accent-rule: var(--yellow-rule);   --accent-soft: var(--yellow-soft); }
-    .g-other { --accent: var(--red);      --accent-rule: var(--red-rule);      --accent-soft: var(--red-soft); }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--sans);
-      font-size: 1.0625rem;
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.6;
-    }
-
-    sup, sub { line-height: 0; }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    /* Graphite links keep a thin underline: gray text alone does not read as a link */
-    main > .about a, footer a, .card.g-house a {
-      text-decoration: underline;
-      text-decoration-color: var(--line-strong);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-    }
-
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    h1, h2, h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      line-height: 1.25;
-    }
-
-    .wrap {
-      max-width: var(--page-width);
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Header */
-
-    header {
-      background: var(--header-bg);
-      color: var(--header-ink);
-      padding: 3rem 0 2.5rem;
-    }
-
-    header h1 { font-size: 2.4rem; letter-spacing: 0.01em; }
-
-    header .role {
-      margin-top: 0.3rem;
-      font-size: 1.15rem;
-      color: var(--header-muted);
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.5rem;
-      list-style: none;
-    }
-
-    .links a {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: var(--radius-pill);
-      color: var(--header-ink);
-      font-size: 0.95rem;
-    }
-
-    .links a:hover {
-      background: rgba(255, 255, 255, 0.1);
-      text-decoration: none;
-    }
+    /* Homepage layout only; everything shared lives in theme.css */
+    body { margin: 0; }
 
     /* About */
-
     .about {
       display: grid;
       grid-template-columns: 1fr 340px;
@@ -136,24 +22,13 @@
       align-items: start;
       margin: 2.5rem auto 1.5rem;
     }
-
+    .about p { margin: 0; }
     .about p + p { margin-top: 0.8rem; }
+    .about img { width: 100%; height: auto; display: block; border-radius: var(--radius-control); }
+    .about a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
-    .about img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: var(--radius-control);
-    }
-
-    .topics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      list-style: none;
-      margin-bottom: 2rem;
-    }
-
+    /* Topic chips, each in its group's tint */
+    .topics { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0 0 2rem; padding: 0; }
     .topics a {
       display: inline-block;
       padding: 0.2rem 0.75rem;
@@ -163,34 +38,9 @@
       font-size: 0.92rem;
     }
 
-    /* Cards */
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--accent-rule);
-      border-radius: var(--radius-card);
-      padding: 1.6rem 1.75rem;
-      margin-bottom: 1.5rem;
-      scroll-margin-top: 1rem;
-    }
-
-    .card h2 { font-size: 1.45rem; }
-
-    .card .intro {
-      color: var(--muted);
-      margin-top: 0.4rem;
-    }
-
-    .card-body {
-      display: grid;
-      grid-template-columns: 3fr 2fr;
-      gap: 2rem;
-      margin-top: 1.25rem;
-    }
-
+    /* Topic card bodies: papers and code side by side */
+    .card-body { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; margin-top: 1.25rem; }
     .card-body.single { grid-template-columns: 1fr; }
-
     .card h3 {
       font-family: var(--sans);
       font-size: 0.78rem;
@@ -198,61 +48,31 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--muted);
-      margin-bottom: 0.6rem;
+      margin: 0 0 0.6rem;
     }
-
-    .card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
+    .card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
     .papers li { font-size: 0.97rem; line-height: 1.45; }
-
-    .papers .meta {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
+    .papers .meta { display: block; }
     .code li { font-size: 0.93rem; line-height: 1.45; }
-
-    .code li > a:first-child {
-      font-family: var(--mono);
-      font-weight: 600;
-    }
-
+    .code li > a:first-child { font-family: var(--mono); font-weight: 600; }
     .code .desc { color: var(--muted); }
-
-    .more {
-      margin-top: 1rem;
-      font-size: 0.92rem;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding: 2rem 1rem 2.5rem;
-    }
+    .more { margin: 1rem 0 0; font-size: 0.92rem; }
 
     @media (max-width: 760px) {
-      header { padding: 2.2rem 0 2rem; }
-      header h1 { font-size: 1.9rem; }
       .about { grid-template-columns: 1fr; gap: 1.25rem; }
       .about img { max-width: 420px; }
-      .card { padding: 1.25rem 1.1rem; }
       .card-body { grid-template-columns: 1fr; gap: 1.25rem; }
     }
   </style>
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <div class="wrap">
-    <h1>James Davis Maxwell</h1>
-    <p class="role">Staff Scientist &middot; Jefferson Lab Target Group</p>
+    <div>
+      <h1>James Davis Maxwell</h1>
+      <p class="role">Staff Scientist &middot; Jefferson Lab Target Group</p>
+    </div>
     <ul class="links">
       <li><a href="JDMaxwellCV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
       <li><a href="https://inspirehep.net/authors/1233194" target="_blank" rel="noopener">INSPIRE</a></li>
@@ -417,7 +237,7 @@
 
 </main>
 
-<footer>
+<footer class="site-footer">
   James Davis Maxwell &middot; Jefferson Lab &middot; <a href="https://github.com/jdmax/jdmax.github.io" target="_blank" rel="noopener">Source on GitHub</a>
 </footer>
 
