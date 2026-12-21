@@ -4,17 +4,23 @@ Master copy: https://github.com/jdmax/jdmax.github.io/blob/main/DESIGN.md (raw: 
 
 ## For an agent applying this to a site
 
-1. Find the site's group in the accent table under Color, and say which one you chose. A site not listed uses house `graphite` (no class).
+0. Before changing anything, read the two shared files this guideline depends on, so you know exactly what they already style and which classes and variables exist:
+   - https://jdmax.github.io/theme.css (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/theme.css)
+   - https://jdmax.github.io/theme.js (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/theme.js)
+
+   Don't copy their contents into the site; link them as in step 2.
+1. Find the site's group in the accent table under Color, and say which one you chose. A site not listed uses house `graphite` (no class). If the repo's CLAUDE.md or the request names the group, use that; if two groups could fit, ask before going on.
 2. Load the shared files exactly as in "Shared theme files": theme.css and theme.js from jdmax.github.io, in `<head>`, before the site's own styles. Remove the site's own web-font links.
 3. Put the group class on `<html>`. Delete the site's own color, font and header definitions, and point any remaining site CSS at the theme's variables instead of hard-coded values.
 4. Replace the site's title area with the `.site-header compact` markup, keeping its title, description and links, with "← jdmax.github.io" first. theme.js adds the light/dark button.
 5. Restyle what the site already has with the shared classes: main sections become `.card`, working areas `.panel`, headline numbers `.readout`, buttons `.btn`/`.btn.primary`, inputs `.field`, two-to-four-way choices `.seg`. Keep the site's layout, content, scripts and behavior; change how things look, not what they do.
 6. Any colors set in JavaScript (plots, canvases) must come from the CSS variables and redraw on `jdmax:themechange`. Check both themes.
 7. Finish with the Checklist at the end, and report anything that did not fit the guideline instead of inventing a new pattern.
+8. If the repo has no CLAUDE.md pointer to this guideline yet, add one (a short "Styling" section linking the raw DESIGN.md address above and naming the site's group), so later work keeps to it.
 
 ## The guideline
 
-A family look for every site under jdmax.github.io: the homepage, the tool pages (QMeterSim, meop_target_sim, DeuteronPeakFit…), the project explainers (softioc_toolkit) and the personal sites (genealogy, the LEGO guide). Sites do not need to share a layout or a stylesheet. They should share three things — **the fonts, the colors and the cells** — so that a visitor moving between them feels they are in the same place. Everything here is drawn from the homepage, which is the reference: when in doubt, do what it does.
+A family look for every site under jdmax.github.io: the homepage, the tool pages (QMeterSim, meop_target_sim, DeuteronPeakFit…), the project explainers (softioc_toolkit) and the personal sites (genealogy, the LEGO guide). Sites do not need to share a layout. They share one stylesheet, theme.css, and three things — **the fonts, the colors and the cells** — so that a visitor moving between them feels they are in the same place. Everything here is drawn from the homepage, which is the reference: when in doubt, do what it does.
 
 ## What must match, and what may vary
 
