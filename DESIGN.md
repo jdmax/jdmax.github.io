@@ -2,17 +2,19 @@
 
 Master copy: https://github.com/jdmax/jdmax.github.io/blob/main/DESIGN.md (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/DESIGN.md). Other repos refer to it rather than copying it.
 
+The sites are served at **jmaxwell.org**, the custom domain of the jdmax/jdmax.github.io GitHub Pages site; each project repo appears at jmaxwell.org/<repo>/, and old jdmax.github.io addresses redirect there. Write links as https://jmaxwell.org/….
+
 ## For an agent applying this to a site
 
 0. Before changing anything, read the two shared files this guideline depends on, so you know exactly what they already style and which classes and variables exist:
-   - https://jdmax.github.io/theme.css (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/theme.css)
-   - https://jdmax.github.io/theme.js (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/theme.js)
+   - https://jmaxwell.org/theme.css (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/theme.css)
+   - https://jmaxwell.org/theme.js (raw: https://raw.githubusercontent.com/jdmax/jdmax.github.io/main/theme.js)
 
    Don't copy their contents into the site; link them as in step 2.
 1. Find the site's group in the accent table under Color, and say which one you chose. A site not listed uses house `graphite` (no class). If the repo's CLAUDE.md or the request names the group, use that; if two groups could fit, ask before going on.
-2. Load the shared files exactly as in "Shared theme files": theme.css and theme.js from jdmax.github.io, in `<head>`, before the site's own styles. Remove the site's own web-font links.
+2. Load the shared files exactly as in "Shared theme files": theme.css and theme.js from jmaxwell.org, in `<head>`, before the site's own styles. Remove the site's own web-font links.
 3. Put the group class on `<html>`. Delete the site's own color, font and header definitions, and point any remaining site CSS at the theme's variables instead of hard-coded values.
-4. Replace the site's title area with the `.site-header compact` markup, keeping its title, description and links, with "← jdmax.github.io" first. theme.js adds the light/dark button.
+4. Replace the site's title area with the `.site-header compact` markup, keeping its title, description and links, with "← jmaxwell.org" first. theme.js adds the light/dark button.
 5. Restyle what the site already has with the shared classes: main sections become `.card`, working areas `.panel`, headline numbers `.readout`, buttons `.btn`/`.btn.primary`, inputs `.field`, two-to-four-way choices `.seg`. Keep the site's layout, content, scripts and behavior; change how things look, not what they do.
 6. Any colors set in JavaScript (plots, canvases) must come from the CSS variables and redraw on `jdmax:themechange`. Check both themes.
 7. Finish with the Checklist at the end, and report anything that did not fit the guideline instead of inventing a new pattern.
@@ -20,7 +22,7 @@ Master copy: https://github.com/jdmax/jdmax.github.io/blob/main/DESIGN.md (raw: 
 
 ## The guideline
 
-A family look for every site under jdmax.github.io: the homepage, the tool pages (QMeterSim, meop_target_sim, DeuteronPeakFit…), the project explainers (softioc_toolkit) and the personal sites (genealogy, the LEGO guide). Sites do not need to share a layout. They share one stylesheet, theme.css, and three things — **the fonts, the colors and the cells** — so that a visitor moving between them feels they are in the same place. Everything here is drawn from the homepage, which is the reference: when in doubt, do what it does.
+A family look for every site under jmaxwell.org: the homepage, the tool pages (QMeterSim, meop_target_sim, DeuteronPeakFit…), the project explainers (softioc_toolkit) and the personal sites (genealogy, the LEGO guide). Sites do not need to share a layout. They share one stylesheet, theme.css, and three things — **the fonts, the colors and the cells** — so that a visitor moving between them feels they are in the same place. Everything here is drawn from the homepage, which is the reference: when in doubt, do what it does.
 
 ## What must match, and what may vary
 
@@ -104,9 +106,9 @@ Corners: `radius-card` for cells, `radius-control` for inputs, buttons and photo
 
 ## Page types
 
-**Home / profile** (jdmax.github.io). Full header band (`title`, `lead` role line; link pills and theme button top right). An about row of text and photo, then topic chips, each in its group's tint, then one card per topic, each in its group's accent.
+**Home / profile** (jmaxwell.org). Full header band (`title`, `lead` role line; link pills and theme button top right). An about row of text and photo, then topic chips, each in its group's tint, then one card per topic, each in its group's accent.
 
-**Tool** (QMeterSim, meop_target_sim). A compact header band: `tool-title` and one or two sentences in `header-muted` on the left; pills for "← jdmax.github.io", Source and the paper, plus the theme button, top right. Then panels: controls first (in a top panel, or a left sidebar of panels at ≥ 960px), plots in panels, readout tiles above or beside the main plot. Explanations and the model's equations go in collapsible panels below ("▸ How it works", "▸ The circuit"). End with a References panel (citations in `meta`, DOI links) and the footer.
+**Tool** (QMeterSim, meop_target_sim). A compact header band: `tool-title` and one or two sentences in `header-muted` on the left; pills for "← jmaxwell.org", Source and the paper, plus the theme button, top right. Then panels: controls first (in a top panel, or a left sidebar of panels at ≥ 960px), plots in panels, readout tiles above or beside the main plot. Explanations and the model's equations go in collapsible panels below ("▸ How it works", "▸ The circuit"). End with a References panel (citations in `meta`, DOI links) and the footer.
 
 **Project explainer** (softioc_toolkit). Compact header band; then a sequence of cards, each one idea, each with a `card-title` that states the idea as a sentence ("A telnet driver is two methods and a read"). Code in `field` blocks; interactive demos in panels inside the cards.
 
@@ -144,8 +146,8 @@ The shared parts of the look live in two files in the jdmax.github.io repo, serv
 Load both in `<head>`, before the site's own styles, and never copy their values into a site: a change to the master files then reaches every site on its next load.
 
 ```html
-<link rel="stylesheet" href="https://jdmax.github.io/theme.css">
-<script src="https://jdmax.github.io/theme.js"></script>
+<link rel="stylesheet" href="https://jmaxwell.org/theme.css">
+<script src="https://jmaxwell.org/theme.js"></script>
 ```
 
 **Pick the group** with a class on `<html>`: `g-nmr` (green), `g-he3` (violet), `g-cryo` (orange), `g-epics` (blue), `g-phys` (yellow), `g-other` (red); no class means house `graphite`. The class sets `accent`, `accent-rule`, `accent-soft`, `header-bg` and `header-muted`. On the homepage, put the class on each card and chip instead.
@@ -164,7 +166,7 @@ Load both in `<head>`, before the site's own styles, and never copy their values
       <p class="role">One or two sentences on what this site is.</p>
     </div>
     <ul class="links">
-      <li><a href="https://jdmax.github.io/">← jdmax.github.io</a></li>
+      <li><a href="https://jmaxwell.org/">← jmaxwell.org</a></li>
       <li><a href="https://github.com/jdmax/QMeterSim">Source</a></li>
     </ul>
   </div>
@@ -181,7 +183,7 @@ function draw() { /* use css('--accent'), css('--ink'), css('--muted'), css('--l
 document.addEventListener('jdmax:themechange', draw);
 ```
 
-The button saves the choice as `jdmax-theme` in localStorage; every site shares the jdmax.github.io origin, so the choice follows the visitor between sites. Without a saved choice, pages follow the system setting. `window.jdmaxTheme.current()` returns `"light"` or `"dark"`.
+The button saves the choice as `jdmax-theme` in localStorage; every site shares the jmaxwell.org origin, so the choice follows the visitor between sites. Without a saved choice, pages follow the system setting. `window.jdmaxTheme.current()` returns `"light"` or `"dark"`.
 
 **Site CSS** keeps only what is particular to the site: its layout, grids and widgets. It may use every variable from theme.css (`var(--accent)`, `var(--surface)`, `var(--radius-card)` …) but defines no colors or fonts of its own, apart from data colormaps.
 
@@ -190,8 +192,8 @@ The button saves the choice as `jdmax-theme` in localStorage; every site shares 
 - No other web fonts load beside the three Source faces theme.css brings.
 - The page ground is `bg`, every block of content sits in a cell on `surface`.
 - One group accent, set once in the five `accent` lines (per card on the homepage); no other saturated colors except data and status.
-- theme.css and theme.js load from jdmax.github.io; the site defines no colors or fonts of its own.
-- `<html>` carries the site's group class; the header is `.site-header` (`compact` on sub-sites) with a pill back to jdmax.github.io.
+- theme.css and theme.js load from jmaxwell.org; the site defines no colors or fonts of its own.
+- `<html>` carries the site's group class; the header is `.site-header` (`compact` on sub-sites) with a pill back to jmaxwell.org.
 - The theme button works, the choice survives a reload, and both themes read well.
 - Labels uppercase sans in `muted`; numbers in mono.
 - Buttons at least 44px tall, focus ring visible, status always has a word.

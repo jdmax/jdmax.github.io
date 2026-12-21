@@ -1,11 +1,11 @@
 /*
-  jdmax pages — shared theme for every site under jdmax.github.io
+  jdmax pages — shared theme for every site under jmaxwell.org
   Master copy: https://github.com/jdmax/jdmax.github.io/blob/main/theme.css
   Rules for using it: DESIGN.md in the same repo.
 
   Load in <head>, before the site's own styles:
-    <link rel="stylesheet" href="https://jdmax.github.io/theme.css">
-    <script src="https://jdmax.github.io/theme.js"></script>
+    <link rel="stylesheet" href="https://jmaxwell.org/theme.css">
+    <script src="https://jmaxwell.org/theme.js"></script>
 
   Pick the site's group by a class on <html>, e.g. <html lang="en" class="g-nmr">.
   The homepage leaves <html> in the house color and puts a group class on each card.
