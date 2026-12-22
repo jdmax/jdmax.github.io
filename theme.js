@@ -8,7 +8,9 @@
 
   - The visitor's choice is saved as "jdmax-theme" in localStorage. Every site
     shares the jmaxwell.org origin, so the choice follows them between sites.
-  - Without a saved choice the page follows the system setting.
+  - Without a saved choice the page opens in the theme named on <html> with
+    data-default-theme="dark" or "light", the theme the site had before it
+    took on this look, or follows the system setting when there is none.
   - If the page has a .site-footer and no .theme-toggle anywhere, a button is
     added on its own line at the end of the footer. A site may instead place
     its own <button class="theme-toggle" type="button"></button>.
@@ -26,6 +28,11 @@
     var saved = localStorage.getItem(KEY);
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
   } catch (e) {}
+  // 1b. No saved choice: the site's own default, if it names one.
+  if (!root.dataset.theme) {
+    var def = root.getAttribute('data-default-theme');
+    if (def === 'light' || def === 'dark') root.dataset.theme = def;
+  }
 
   var sys = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
 
