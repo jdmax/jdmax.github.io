@@ -9,9 +9,9 @@
   - The visitor's choice is saved as "jdmax-theme" in localStorage. Every site
     shares the jmaxwell.org origin, so the choice follows them between sites.
   - Without a saved choice the page follows the system setting.
-  - If a .site-header has a .links list and no .theme-toggle, a button is added
-    at the end of the list. A site may also place its own
-    <button class="theme-toggle" type="button"></button>.
+  - If the page has a .site-footer and no .theme-toggle anywhere, a button is
+    added on its own line at the end of the footer. A site may instead place
+    its own <button class="theme-toggle" type="button"></button>.
   - Code that draws its own colors (canvas, Plotly, SVG built in script) can
     listen for the change and redraw:
       document.addEventListener('jdmax:themechange', e => redraw(e.detail.theme));
@@ -55,15 +55,15 @@
 
   // 2. After the page loads: find or add the button, wire it up.
   function init() {
-    document.querySelectorAll('.site-header .links').forEach(function (list) {
-      if (list.querySelector('.theme-toggle')) return;
-      var li = document.createElement('li');
+    var footer = document.querySelector('.site-footer');
+    if (footer && !document.querySelector('.theme-toggle')) {
+      var p = document.createElement('p');
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'theme-toggle';
-      li.appendChild(b);
-      list.appendChild(li);
-    });
+      p.appendChild(b);
+      footer.appendChild(p);
+    }
     document.querySelectorAll('.theme-toggle').forEach(function (btn) {
       label(btn);
       btn.addEventListener('click', function () { set(current() === 'dark' ? 'light' : 'dark'); });
