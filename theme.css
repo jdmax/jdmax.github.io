@@ -77,8 +77,8 @@
 
 /* ---------- Groups: on <html> for a whole site, on a card or chip for one item ---------- */
 .g-house { --accent: var(--graphite); --accent-rule: var(--graphite-rule); --accent-soft: var(--graphite-soft); --header-bg: var(--graphite-deep); --header-muted: var(--graphite-deep-muted); } /* House: homepage and sites with no group */
-.g-he3 { --accent: var(--indigo); --accent-rule: var(--indigo-rule); --accent-soft: var(--indigo-soft); --header-bg: var(--indigo-deep); --header-muted: var(--indigo-deep-muted); } /* Polarized 3He targets */
-.g-he3-src { --accent: var(--violet); --accent-rule: var(--violet-rule); --accent-soft: var(--violet-soft); --header-bg: var(--violet-deep); --header-muted: var(--violet-deep-muted); } /* Polarized 3He sources */
+.g-he3 { --accent: var(--violet); --accent-rule: var(--violet-rule); --accent-soft: var(--violet-soft); --header-bg: var(--violet-deep); --header-muted: var(--violet-deep-muted); } /* Polarized 3He targets */
+.g-he3-src { --accent: var(--indigo); --accent-rule: var(--indigo-rule); --accent-soft: var(--indigo-soft); --header-bg: var(--indigo-deep); --header-muted: var(--indigo-deep-muted); } /* Polarized 3He sources */
 .g-nmr { --accent: var(--green); --accent-rule: var(--green-rule); --accent-soft: var(--green-soft); --header-bg: var(--green-deep); --header-muted: var(--green-deep-muted); } /* NMR and polarimetry */
 .g-dnp { --accent: var(--orange); --accent-rule: var(--orange-rule); --accent-soft: var(--orange-soft); --header-bg: var(--orange-deep); --header-muted: var(--orange-deep-muted); } /* Solid polarized targets and DNP */
 .g-phys { --accent: var(--yellow); --accent-rule: var(--yellow-rule); --accent-soft: var(--yellow-soft); --header-bg: var(--yellow-deep); --header-muted: var(--yellow-deep-muted); } /* Physics results and exotic glue */

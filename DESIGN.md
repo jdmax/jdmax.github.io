@@ -55,14 +55,16 @@ A family look for every site under jmaxwell.org: the homepage, the tool pages (Q
 | Group | Accent | Use for |
 | --- | --- | --- |
 | House | `graphite` | the homepage frame, anything without a group |
-| ³He targets | `indigo` | polarized ³He targets by MEOP at high field: meop_target_sim, the CLAS12 ³He target |
-| ³He sources | `violet` | polarized ³He ion sources for RHIC and the EIC |
+| ³He targets | `violet` | polarized ³He targets by MEOP at high field: meop_target_sim, PyMEOP, HeSpectra1083, spectrum_clean, the CLAS12 ³He target |
+| ³He sources | `indigo` | polarized ³He ion sources for RHIC and the EIC, and ³He work from before 2020: He3_LCR_Polarimeter |
 | NMR and polarimetry | `green` | QMeterSim, DeuteronPeakFit, nmr_coil_sim, PyNMR, TE_Calculator, rgc_offline |
 | Solid targets and DNP | `orange` | dynamically polarized solid targets: the CLAS12 Run Group C target |
 | Physics and exotic glue | `yellow` | physics results and exotic glue |
 | Controls software | `blue` | EPICS: softioc_toolkit, btarg_controls |
 | Cryogenics | `red` | calculators, refrigerators, cryostats, gas targets |
 | Other | `brown` | other projects: Maxwell genealogy, St. Andrew's LEGO guide |
+
+For ³He work, use the target group unless the site is plainly about a polarized ion source or dates from before 2020; those take the source group.
 
 Each group has five values: the accent itself (`green`), a stripe shade (`green-rule`), a tint (`green-soft`), a deep shade for the header band (`green-deep`) and a light shade for text on that band (`green-deep-muted`). Every accent meets 4.5:1 for text in both themes. Use the accent for links, the focus ring, primary buttons, the selected segment, slider fill and plot series 1. Use the stripe shade for the card top rule and other non-text marks; for most groups it equals the accent, but `orange-rule` and `yellow-rule` are brighter than their text shades in light mode, because a yellow dark enough to read as text looks brown as a stripe. Never set text in a `-rule` color. Use the tint for topic chips, tags and selected rows, with accent text on it.
 
@@ -153,7 +155,7 @@ Load both in `<head>`, before the site's own styles, and never copy their values
 <script src="https://jmaxwell.org/theme.js"></script>
 ```
 
-**Pick the group** with a class on `<html>`: `g-he3` (³He targets, indigo), `g-he3-src` (³He sources, violet), `g-nmr` (NMR and polarimetry, green), `g-dnp` (solid targets and DNP, orange), `g-phys` (physics and exotic glue, yellow), `g-epics` (controls software, blue), `g-cryo` (cryogenics, red), `g-other` (other, brown); no class means house `graphite`. The class sets `accent`, `accent-rule`, `accent-soft`, `header-bg` and `header-muted`. On the homepage, put the class on each card and chip instead.
+**Pick the group** with a class on `<html>`: `g-he3` (³He targets, violet), `g-he3-src` (³He sources, indigo), `g-nmr` (NMR and polarimetry, green), `g-dnp` (solid targets and DNP, orange), `g-phys` (physics and exotic glue, yellow), `g-epics` (controls software, blue), `g-cryo` (cryogenics, red), `g-other` (other, brown); no class means house `graphite`. The class sets `accent`, `accent-rule`, `accent-soft`, `header-bg` and `header-muted`. On the homepage, put the class on each card and chip instead.
 
 ```html
 <html lang="en" class="g-nmr">
