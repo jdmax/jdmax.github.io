@@ -90,7 +90,7 @@
 
 .wrap { max-width: var(--page-width); margin: 0 auto; padding: 0 1.25rem; }
 
-/* ---------- Header band: title left, link pills and theme button top right ---------- */
+/* ---------- Header band: title left, link pills top right (below the title on phones) ---------- */
 .site-header { background: var(--header-bg); color: var(--header-ink); padding: 2rem 0 2.25rem; }
 .site-header .wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem 2rem; }
 .site-header h1 { margin: 0; font-size: 2.4rem; letter-spacing: 0.01em; }
@@ -99,12 +99,12 @@
 .site-header .role { margin: 0.3rem 0 0; font-size: 1.15rem; color: var(--header-muted); max-width: 40rem; }
 .site-header.compact .role { font-size: 1.0625rem; }
 .site-header .links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; list-style: none; margin: 0; padding: 0.35rem 0 0; flex-shrink: 0; max-width: 50%; }
-.site-header .links a, .theme-toggle {
+.site-header .links a {
   display: inline-block; padding: 0.2rem 0.75rem; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius-pill);
-  color: var(--header-ink); background: transparent; font: inherit; font-size: 0.85rem; line-height: 1.6; cursor: pointer; text-decoration: none;
+  color: var(--header-ink); background: transparent; font-size: 0.85rem; line-height: 1.6; text-decoration: none;
 }
-.site-header .links a:hover, .theme-toggle:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
-.site-header .links a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--header-ink); outline-offset: 2px; }
+.site-header .links a:hover { background: rgba(255, 255, 255, 0.1); text-decoration: none; }
+.site-header .links a:focus-visible { outline: 2px solid var(--header-ink); outline-offset: 2px; }
 
 /* ---------- Cells ---------- */
 .card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent-rule); border-radius: var(--radius-card); padding: 1.6rem 1.75rem; margin-bottom: 1.5rem; scroll-margin-top: 1rem; }
@@ -135,11 +135,18 @@ input[type="range"] { accent-color: var(--accent-rule); }
 .site-footer { text-align: center; font-size: 0.88rem; color: var(--muted); padding: 2rem 1rem 2.5rem; }
 .site-footer p { margin: 0.15rem 0; }
 
+/* Light/dark button: theme.js adds it to the footer */
+.theme-toggle {
+  display: inline-block; margin-top: 0.6rem; padding: 0.15rem 0.75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
+  background: transparent; color: var(--muted); font: inherit; font-size: 0.85rem; line-height: 1.6; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--ink); }
+
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
-  .site-header { padding: 1rem 0 1.75rem; }
-  .site-header .wrap { flex-direction: column-reverse; align-items: stretch; }
-  .site-header .links { max-width: none; padding-top: 0; }
+  .site-header { padding: 1.5rem 0 1.5rem; }
+  .site-header .wrap { flex-direction: column; align-items: stretch; }
+  .site-header .links { max-width: none; padding-top: 0; justify-content: flex-start; }
   .site-header h1 { font-size: 1.9rem; }
   .site-header.compact h1 { font-size: 1.6rem; }
   .card { padding: 1.25rem 1.1rem; }

@@ -13,8 +13,8 @@ The sites are served at **jmaxwell.org**, the custom domain of the jdmax/jdmax.g
    Don't copy their contents into the site; link them as in step 2.
 1. Find the site's group in the accent table under Color, and say which one you chose. A site not listed uses house `graphite` (no class). If the repo's CLAUDE.md or the request names the group, use that; if two groups could fit, ask before going on.
 2. Load the shared files exactly as in "Shared theme files": theme.css and theme.js from jmaxwell.org, in `<head>`, before the site's own styles. Remove the site's own web-font links.
-3. Put the group class on `<html>`. Delete the site's own color, font and header definitions, and point any remaining site CSS at the theme's variables instead of hard-coded values.
-4. Replace the site's title area with the `.site-header compact` markup, keeping its title, description and links, with "← jmaxwell.org" first. theme.js adds the light/dark button.
+3. Before deleting anything, note which theme the site showed by default: dark only, light only, or following the system setting. Keep that default with `data-default-theme="dark"` or `"light"` on `<html>`, or leave the attribute off for a site that followed the system (see "Default theme"). Then put the group class on `<html>`. Delete the site's own color, font and header definitions, and point any remaining site CSS at the theme's variables instead of hard-coded values.
+4. Replace the site's title area with the `.site-header compact` markup, keeping its title, description and links, with "← jmaxwell.org" first. Don't put a light/dark button in the header; theme.js adds it to the footer.
 5. Restyle what the site already has with the shared classes: main sections become `.card`, working areas `.panel`, headline numbers `.readout`, buttons `.btn`/`.btn.primary`, inputs `.field`, two-to-four-way choices `.seg`. Keep the site's layout, content, scripts and behavior; change how things look, not what they do.
 6. Any colors set in JavaScript (plots, canvases) must come from the CSS variables and redraw on `jdmax:themechange`. Check both themes.
 7. End the page with the standard footer from "The footer", keeping the site's existing credits, source link and license on its second line.
@@ -33,9 +33,9 @@ A family look for every site under jmaxwell.org: the homepage, the tool pages (Q
 2. **Ground and ink.** Neutral light grey `bg`, white `surface` cells, `ink` text, `muted` secondary text, `line` hairlines. The same values in light and dark.
 3. **One accent per site**, chosen from the seven-color family below and nothing else. The accent is the only saturated color on the page, apart from data and status colors. The homepage is the one exception: each topic card wears its own group's color.
 4. **The cell.** Content lives in white cards: `surface` fill, 1px `line` outline, `radius-card` corners, and, on the cards that carry a page's main sections, a 4px accent rule across the top (`rule-top`). Small uppercase `label` headings inside them.
-5. **The header band.** A dark band in the site's deep accent (`header-bg`) with the serif title and a muted description line on the left, and small pill links plus the light/dark button tucked into the top right. Sub-sites carry a pill back home.
+5. **The header band.** A dark band in the site's deep accent (`header-bg`) with the serif title and a muted description line on the left, and small pill links tucked into the top right (under the title on phones). Sub-sites carry a pill back home.
 6. **The standard footer.** Every site ends with the same copyright line, © year and James Davis Maxwell linked to https://jmaxwell.org/, centered in `meta` and `muted`, with an optional second line for the site's own source, license and credits. See "The footer" under Shared theme files.
-7. **Light and dark.** Both themes, following the system setting until the visitor presses the theme button, which every site has in its header.
+7. **Light and dark.** Both themes on every site, with the light/dark button at the end of the footer. The theme a site opens in may differ: each keeps the default it had before it was adapted (a dark tool stays dark, a light page stays light, a page that followed the system keeps doing so) until the visitor presses the button.
 
 **Free to vary**
 
@@ -107,9 +107,9 @@ Corners: `radius-card` for cells, `radius-control` for inputs, buttons and photo
 
 ## Page types
 
-**Home / profile** (jmaxwell.org). Full header band (`title`, `lead` role line; link pills and theme button top right). An about row of text and photo, then topic chips, each in its group's tint, then one card per topic, each in its group's accent.
+**Home / profile** (jmaxwell.org). Full header band (`title`, `lead` role line; link pills top right). An about row of text and photo, then topic chips, each in its group's tint, then one card per topic, each in its group's accent.
 
-**Tool** (QMeterSim, meop_target_sim). A compact header band: `tool-title` and one or two sentences in `header-muted` on the left; pills for "← jmaxwell.org", Source and the paper, plus the theme button, top right. Then panels: controls first (in a top panel, or a left sidebar of panels at ≥ 960px), plots in panels, readout tiles above or beside the main plot. Explanations and the model's equations go in collapsible panels below ("▸ How it works", "▸ The circuit"). End with a References panel (citations in `meta`, DOI links) and the footer.
+**Tool** (QMeterSim, meop_target_sim). A compact header band: `tool-title` and one or two sentences in `header-muted` on the left; pills for "← jmaxwell.org", Source and the paper, top right. Then panels: controls first (in a top panel, or a left sidebar of panels at ≥ 960px), plots in panels, readout tiles above or beside the main plot. Explanations and the model's equations go in collapsible panels below ("▸ How it works", "▸ The circuit"). End with a References panel (citations in `meta`, DOI links) and the footer.
 
 **Project explainer** (softioc_toolkit). Compact header band; then a sequence of cards, each one idea, each with a `card-title` that states the idea as a sentence ("A telnet driver is two methods and a read"). Code in `field` blocks; interactive demos in panels inside the cards.
 
@@ -142,7 +142,7 @@ There is no logo or icon set: the name in serif type is the identity. Use text g
 The shared parts of the look live in two files in the jdmax.github.io repo, served to every site:
 
 - **theme.css**: fonts, every color in both themes, the group classes, base text styles, the header band, cells (`.card`, `.panel`, `.label`, `.meta`, `.readout`, `.tag`), controls (`.btn`, `.btn.primary`, `.field`, `.seg`), and the footer.
-- **theme.js**: the light/dark button. It applies a saved choice before the page paints, adds the button to the header, and announces changes.
+- **theme.js**: the light/dark button. It applies a saved choice before the page paints, adds the button to the end of the footer, and announces changes.
 
 Load both in `<head>`, before the site's own styles, and never copy their values into a site: a change to the master files then reaches every site on its next load.
 
@@ -157,7 +157,13 @@ Load both in `<head>`, before the site's own styles, and never copy their values
 <html lang="en" class="g-nmr">
 ```
 
-**The header** is this markup; theme.js adds the light/dark button at the end of `.links`. Use `class="site-header compact"` on every site but the homepage.
+**Default theme.** Sites don't share a default. Keep the one the site had before it was adapted: if it was dark, add `data-default-theme="dark"` to `<html>`; if it was light only, `data-default-theme="light"`; if it followed the system setting, or you can't tell, leave the attribute off. Both themes must still work and read well.
+
+```html
+<html lang="en" class="g-nmr" data-default-theme="dark">
+```
+
+**The header** is this markup. Use `class="site-header compact"` on every site but the homepage. On phones the link pills drop below the title, left-aligned. The header holds links only: no buttons.
 
 ```html
 <header class="site-header compact">
@@ -183,7 +189,7 @@ Load both in `<head>`, before the site's own styles, and never copy their values
 </footer>
 ```
 
-Use the year the site was first published, or a range when it has been updated since (`&copy; 2019&ndash;2026`). Don't add other names, logos, social links or a second navigation bar to the footer.
+Use the year the site was first published, or a range when it has been updated since (`&copy; 2019&ndash;2026`). theme.js adds the light/dark button on its own line at the end of the footer; if a site needs it elsewhere, place a `<button class="theme-toggle" type="button"></button>` there and theme.js will use that instead. Don't add other names, logos, social links or a second navigation bar to the footer.
 
 **Colors drawn in script** (canvas, Plotly, SVG built by code) read the variables and redraw when the theme changes:
 
@@ -193,7 +199,7 @@ function draw() { /* use css('--accent'), css('--ink'), css('--muted'), css('--l
 document.addEventListener('jdmax:themechange', draw);
 ```
 
-The button saves the choice as `jdmax-theme` in localStorage; every site shares the jmaxwell.org origin, so the choice follows the visitor between sites. Without a saved choice, pages follow the system setting. `window.jdmaxTheme.current()` returns `"light"` or `"dark"`.
+The button saves the choice as `jdmax-theme` in localStorage; every site shares the jmaxwell.org origin, so the choice follows the visitor between sites. Without a saved choice, a page opens in its `data-default-theme`, or follows the system setting when it has none. A saved choice wins over a site's default. `window.jdmaxTheme.current()` returns `"light"` or `"dark"`.
 
 **Site CSS** keeps only what is particular to the site: its layout, grids and widgets. It may use every variable from theme.css (`var(--accent)`, `var(--surface)`, `var(--radius-card)` …) but defines no colors or fonts of its own, apart from data colormaps.
 
@@ -204,7 +210,8 @@ The button saves the choice as `jdmax-theme` in localStorage; every site shares 
 - One group accent, set once in the five `accent` lines (per card on the homepage); no other saturated colors except data and status.
 - theme.css and theme.js load from jmaxwell.org; the site defines no colors or fonts of its own.
 - `<html>` carries the site's group class; the header is `.site-header` (`compact` on sub-sites) with a pill back to jmaxwell.org.
-- The theme button works, the choice survives a reload, and both themes read well.
+- The page opens in the same theme as before it was adapted (`data-default-theme` on `<html>`, or none for the system setting).
+- The light/dark button shows at the end of the footer, works, survives a reload, and both themes read well.
 - Labels uppercase sans in `muted`; numbers in mono.
 - Buttons at least 44px tall, focus ring visible, status always has a word.
 - The standard footer: `© year` and James Davis Maxwell linked to https://jmaxwell.org/, then the site's own source, license and credits on a second line.
