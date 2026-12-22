@@ -31,7 +31,7 @@ A family look for every site under jmaxwell.org: the homepage, the tool pages (Q
 
 1. **Fonts.** Source Serif 4 for titles and headings (`serif`), Source Sans 3 for everything you read (`sans`), Source Code Pro for code, file names and numbers (`mono`). No other faces.
 2. **Ground and ink.** Neutral light grey `bg`, white `surface` cells, `ink` text, `muted` secondary text, `line` hairlines. The same values in light and dark.
-3. **One accent per site**, chosen from the seven-color family below and nothing else. The accent is the only saturated color on the page, apart from data and status colors. The homepage is the one exception: each topic card wears its own group's color.
+3. **One accent per site**, chosen from the nine-color family below (eight groups and the house gray) and nothing else. The accent is the only saturated color on the page, apart from data and status colors. The homepage is the one exception: each topic card wears its own group's color.
 4. **The cell.** Content lives in white cards: `surface` fill, 1px `line` outline, `radius-card` corners, and, on the cards that carry a page's main sections, a 4px accent rule across the top (`rule-top`). Small uppercase `label` headings inside them.
 5. **The header band.** A dark band in the site's deep accent (`header-bg`) with the serif title and a muted description line on the left, and small pill links tucked into the top right (under the title on phones). Sub-sites carry a pill back home.
 6. **The standard footer.** Every site ends with the same copyright line, © year and James Davis Maxwell linked to https://jmaxwell.org/, centered in `meta` and `muted`, with an optional second line for the site's own source, license and credits. See "The footer" under Shared theme files.
@@ -55,12 +55,16 @@ A family look for every site under jmaxwell.org: the homepage, the tool pages (Q
 | Group | Accent | Use for |
 | --- | --- | --- |
 | House | `graphite` | the homepage frame, anything without a group |
-| NMR | `green` | polarized targets & NMR: QMeterSim, DeuteronPeakFit, nmr_coil_sim, PyNMR |
-| Helium-3 | `violet` | MEOP: PyMEOP, HeSpectra1083, meop_target_sim, spectrum_clean |
-| Cryogenics | `orange` | calculators, refrigerators, cryostats, gas targets |
-| Controls | `blue` | EPICS: softioc_toolkit, btarg_controls |
-| Physics | `yellow` | physics results (homepage card only) |
-| Other | `red` | other projects: Maxwell genealogy, St. Andrew's LEGO guide |
+| ³He targets | `violet` | polarized ³He targets by MEOP at high field: meop_target_sim, PyMEOP, HeSpectra1083, spectrum_clean, the CLAS12 ³He target |
+| ³He sources | `indigo` | polarized ³He ion sources for RHIC and the EIC, and ³He work from before 2020: He3_LCR_Polarimeter |
+| NMR and polarimetry | `green` | QMeterSim, DeuteronPeakFit, nmr_coil_sim, PyNMR, TE_Calculator, rgc_offline |
+| Solid targets and DNP | `orange` | dynamically polarized solid targets: the CLAS12 Run Group C target |
+| Physics and exotic glue | `yellow` | physics results and exotic glue |
+| Controls software | `blue` | EPICS: softioc_toolkit, btarg_controls |
+| Cryogenics | `red` | calculators, refrigerators, cryostats, gas targets |
+| Other | `brown` | other projects: Maxwell genealogy, St. Andrew's LEGO guide |
+
+For ³He work, use the target group unless the site is plainly about a polarized ion source or dates from before 2020; those take the source group.
 
 Each group has five values: the accent itself (`green`), a stripe shade (`green-rule`), a tint (`green-soft`), a deep shade for the header band (`green-deep`) and a light shade for text on that band (`green-deep-muted`). Every accent meets 4.5:1 for text in both themes. Use the accent for links, the focus ring, primary buttons, the selected segment, slider fill and plot series 1. Use the stripe shade for the card top rule and other non-text marks; for most groups it equals the accent, but `orange-rule` and `yellow-rule` are brighter than their text shades in light mode, because a yellow dark enough to read as text looks brown as a stripe. Never set text in a `-rule` color. Use the tint for topic chips, tags and selected rows, with accent text on it.
 
@@ -68,7 +72,7 @@ Each group has five values: the accent itself (`green`), a stripe shade (`green-
 
 **Text on accent fills.** Primary buttons and selected segments put `on-accent` text on `accent`: white in light mode, near-black in dark, where the accent lightens.
 
-**Status.** For alarms and states (EPICS especially): `ok`, `warn` (MINOR), `alarm` (MAJOR). Always pair the color with the word ("Running", "MINOR", "Stopped"); never a dot alone. Status colors never stand in for the accent. The `red` group is a cooler raspberry than `alarm`, and only ever used by the personal sites, which show no status; never put the two on one page.
+**Status.** For alarms and states (EPICS especially): `ok`, `warn` (MINOR), `alarm` (MAJOR). Always pair the color with the word ("Running", "MINOR", "Stopped"); never a dot alone. Status colors never stand in for the accent. The `red` group (cryogenics) is a cooler raspberry than `alarm`. On a cryogenics page that shows status, `alarm` only ever appears as a status tag with its word, and red-accent links and buttons never sit beside one.
 
 **Data.** Plot series 1 in `accent`, series 2 in `ink`, a reference or fit in `muted` dashed (4 4), grid in `line`, axes and ticks in `muted` with `value` numbers. Fill under a single curve with `accent-soft`. More than three series: vary dash and marker before hue. A continuous scale (temperature along a tube, a spectrum) may use a sequential colormap; keep it inside its plot with a labeled colorbar.
 
@@ -113,7 +117,7 @@ Corners: `radius-card` for cells, `radius-control` for inputs, buttons and photo
 
 **Project explainer** (softioc_toolkit). Compact header band; then a sequence of cards, each one idea, each with a `card-title` that states the idea as a sentence ("A telnet driver is two methods and a read"). Code in `field` blocks; interactive demos in panels inside the cards.
 
-**Long document** (genealogy, LEGO guide). Compact header band in `red-deep`; text column at 720px on `surface` cards per chapter; figures at `radius-control` with `meta` captions beneath.
+**Long document** (genealogy, LEGO guide). Compact header band in `brown-deep`; text column at 720px on `surface` cards per chapter; figures at `radius-control` with `meta` captions beneath.
 
 ## Controls
 
@@ -151,7 +155,7 @@ Load both in `<head>`, before the site's own styles, and never copy their values
 <script src="https://jmaxwell.org/theme.js"></script>
 ```
 
-**Pick the group** with a class on `<html>`: `g-nmr` (green), `g-he3` (violet), `g-cryo` (orange), `g-epics` (blue), `g-phys` (yellow), `g-other` (red); no class means house `graphite`. The class sets `accent`, `accent-rule`, `accent-soft`, `header-bg` and `header-muted`. On the homepage, put the class on each card and chip instead.
+**Pick the group** with a class on `<html>`: `g-he3` (³He targets, violet), `g-he3-src` (³He sources, indigo), `g-nmr` (NMR and polarimetry, green), `g-dnp` (solid targets and DNP, orange), `g-phys` (physics and exotic glue, yellow), `g-epics` (controls software, blue), `g-cryo` (cryogenics, red), `g-other` (other, brown); no class means house `graphite`. The class sets `accent`, `accent-rule`, `accent-soft`, `header-bg` and `header-muted`. On the homepage, put the class on each card and chip instead.
 
 ```html
 <html lang="en" class="g-nmr">
