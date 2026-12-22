@@ -133,6 +133,7 @@ input[type="range"] { accent-color: var(--accent-rule); }
 
 /* ---------- Footer ---------- */
 .site-footer { text-align: center; font-size: 0.88rem; color: var(--muted); padding: 2rem 1rem 2.5rem; }
+.site-footer p { margin: 0.15rem 0; }
 
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {

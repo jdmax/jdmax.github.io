@@ -17,8 +17,9 @@ The sites are served at **jmaxwell.org**, the custom domain of the jdmax/jdmax.g
 4. Replace the site's title area with the `.site-header compact` markup, keeping its title, description and links, with "← jmaxwell.org" first. theme.js adds the light/dark button.
 5. Restyle what the site already has with the shared classes: main sections become `.card`, working areas `.panel`, headline numbers `.readout`, buttons `.btn`/`.btn.primary`, inputs `.field`, two-to-four-way choices `.seg`. Keep the site's layout, content, scripts and behavior; change how things look, not what they do.
 6. Any colors set in JavaScript (plots, canvases) must come from the CSS variables and redraw on `jdmax:themechange`. Check both themes.
-7. Finish with the Checklist at the end, and report anything that did not fit the guideline instead of inventing a new pattern.
-8. If the repo has no CLAUDE.md pointer to this guideline yet, add one (a short "Styling" section linking the raw DESIGN.md address above and naming the site's group), so later work keeps to it.
+7. End the page with the standard footer from "The footer", keeping the site's existing credits, source link and license on its second line.
+8. Finish with the Checklist at the end, and report anything that did not fit the guideline instead of inventing a new pattern.
+9. If the repo has no CLAUDE.md pointer to this guideline yet, add one (a short "Styling" section linking the raw DESIGN.md address above and naming the site's group), so later work keeps to it.
 
 ## The guideline
 
@@ -33,7 +34,7 @@ A family look for every site under jmaxwell.org: the homepage, the tool pages (Q
 3. **One accent per site**, chosen from the seven-color family below and nothing else. The accent is the only saturated color on the page, apart from data and status colors. The homepage is the one exception: each topic card wears its own group's color.
 4. **The cell.** Content lives in white cards: `surface` fill, 1px `line` outline, `radius-card` corners, and, on the cards that carry a page's main sections, a 4px accent rule across the top (`rule-top`). Small uppercase `label` headings inside them.
 5. **The header band.** A dark band in the site's deep accent (`header-bg`) with the serif title and a muted description line on the left, and small pill links plus the light/dark button tucked into the top right. Sub-sites carry a pill back home.
-6. **The footer line.** Centered, `meta` in `muted`: who made it, where the source is.
+6. **The standard footer.** Every site ends with the same copyright line, © year and James Davis Maxwell linked to https://jmaxwell.org/, centered in `meta` and `muted`, with an optional second line for the site's own source, license and credits. See "The footer" under Shared theme files.
 7. **Light and dark.** Both themes, following the system setting until the visitor presses the theme button, which every site has in its header.
 
 **Free to vary**
@@ -173,7 +174,16 @@ Load both in `<head>`, before the site's own styles, and never copy their values
 </header>
 ```
 
-**The footer** is `<footer class="site-footer">…</footer>`.
+**The footer** is the same on every site. The first line is required and always reads the same way: © the year, then James Davis Maxwell linked to https://jmaxwell.org/. The second line is optional and belongs to the site: where its source is, its license, what it is based on. Keep any credits the site already has, moved to the second line.
+
+```html
+<footer class="site-footer">
+  <p>&copy; 2026 <a href="https://jmaxwell.org/">James Davis Maxwell</a></p>
+  <p>Source on <a href="https://github.com/jdmax/QMeterSim">GitHub</a> &middot; MIT license</p>
+</footer>
+```
+
+Use the year the site was first published, or a range when it has been updated since (`&copy; 2019&ndash;2026`). Don't add other names, logos, social links or a second navigation bar to the footer.
 
 **Colors drawn in script** (canvas, Plotly, SVG built by code) read the variables and redraw when the theme changes:
 
@@ -197,4 +207,4 @@ The button saves the choice as `jdmax-theme` in localStorage; every site shares 
 - The theme button works, the choice survives a reload, and both themes read well.
 - Labels uppercase sans in `muted`; numbers in mono.
 - Buttons at least 44px tall, focus ring visible, status always has a word.
-- Footer: who, where the source is, license.
+- The standard footer: `© year` and James Davis Maxwell linked to https://jmaxwell.org/, then the site's own source, license and credits on a second line.
