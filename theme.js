@@ -1,13 +1,13 @@
 /*
-  jdmax pages — light/dark switching for every site under jdmax.github.io
+  jdmax pages — light/dark switching for every site under jmaxwell.org
   Master copy: https://github.com/jdmax/jdmax.github.io/blob/main/theme.js
 
   Load in <head>, right after theme.css and without defer or async, so a saved
   choice is applied before the page paints:
-    <script src="https://jdmax.github.io/theme.js"></script>
+    <script src="https://jmaxwell.org/theme.js"></script>
 
   - The visitor's choice is saved as "jdmax-theme" in localStorage. Every site
-    shares the jdmax.github.io origin, so the choice follows them between sites.
+    shares the jmaxwell.org origin, so the choice follows them between sites.
   - Without a saved choice the page follows the system setting.
   - If a .site-header has a .links list and no .theme-toggle, a button is added
     at the end of the list. A site may also place its own
